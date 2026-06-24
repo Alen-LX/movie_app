@@ -7,6 +7,7 @@ class MovieModel {
   final String backdropPath;
   final String releaseDate;
   final double voteAverage;
+  final int voteCount;
   final double popularity;
 
   MovieModel({
@@ -18,6 +19,7 @@ class MovieModel {
     required this.backdropPath,
     required this.releaseDate,
     required this.voteAverage,
+    required this.voteCount,
     required this.popularity,
   });
 
@@ -31,6 +33,7 @@ class MovieModel {
       backdropPath: json['backdrop_path'] ?? '',
       releaseDate: json['release_date'] ?? 'Sin fecha',
       voteAverage: (json['vote_average'] ?? 0).toDouble(),
+      voteCount: json['vote_count'] ?? 0,
       popularity: (json['popularity'] ?? 0).toDouble(),
     );
   }

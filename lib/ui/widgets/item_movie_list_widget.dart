@@ -16,7 +16,7 @@ class ItemMovieListWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 202,
+      height: 214,
       margin: const EdgeInsets.only(bottom: 18),
       child: Material(
         color: Colors.transparent,
@@ -66,7 +66,7 @@ class ItemMovieListWidget extends StatelessWidget {
               ? Image.network(
             '${Constants.imagePath}${movie.posterPath}',
             width: 118,
-            height: 176,
+            height: 188,
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) {
               return _imageError();
@@ -93,26 +93,25 @@ class ItemMovieListWidget extends StatelessWidget {
             fontWeight: FontWeight.w800,
           ),
         ),
+
         const SizedBox(height: 8),
+
         Row(
           children: [
             _ratingBadge(),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(
-                movie.releaseDate,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: Colors.white.withOpacity(0.62),
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+              child: _dateBadge(),
             ),
           ],
         ),
-        const SizedBox(height: 10),
+
+        const SizedBox(height: 8),
+
+        _voteCountBadge(),
+
+        const SizedBox(height: 9),
+
         Expanded(
           child: Text(
             movie.overview.isNotEmpty
@@ -127,10 +126,12 @@ class ItemMovieListWidget extends StatelessWidget {
             ),
           ),
         ),
+
         const SizedBox(height: 8),
-        Row(
+
+        const Row(
           children: [
-            const Text(
+            Text(
               'Ver detalle',
               style: TextStyle(
                 color: Color(0xffFACC15),
@@ -138,8 +139,8 @@ class ItemMovieListWidget extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(width: 4),
-            const Icon(
+            SizedBox(width: 4),
+            Icon(
               Icons.arrow_forward_ios_rounded,
               color: Color(0xffFACC15),
               size: 13,
@@ -181,10 +182,79 @@ class ItemMovieListWidget extends StatelessWidget {
     );
   }
 
+  Widget _dateBadge() {
+    return Row(
+      children: [
+        Icon(
+          Icons.calendar_month_rounded,
+          color: Colors.white.withOpacity(0.58),
+          size: 15,
+        ),
+        const SizedBox(width: 4),
+        Expanded(
+          child: Text(
+            movie.releaseDate,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: Colors.white.withOpacity(0.62),
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _voteCountBadge() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.07),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: Colors.white.withOpacity(0.10),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            Icons.how_to_vote_rounded,
+            color: Color(0xff38BDF8),
+            size: 15,
+          ),
+          const SizedBox(width: 5),
+          Text(
+            '${_formatVoteCount(movie.voteCount)} votos',
+            style: TextStyle(
+              color: Colors.white.withOpacity(0.78),
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _formatVoteCount(int value) {
+    if (value >= 1000000) {
+      return '${(value / 1000000).toStringAsFixed(1)}M';
+    }
+
+    if (value >= 1000) {
+      return '${(value / 1000).toStringAsFixed(1)}K';
+    }
+
+    return value.toString();
+  }
+
   Widget _imageError() {
     return Container(
       width: 118,
-      height: 176,
+      height: 188,
       color: const Color(0xff1F2937),
       child: const Icon(
         Icons.movie_creation_rounded,
