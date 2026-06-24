@@ -10,11 +10,11 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  bool get _isDesktop {
-    return !kIsWeb &&
-        (defaultTargetPlatform == TargetPlatform.windows ||
-            defaultTargetPlatform == TargetPlatform.macOS ||
-            defaultTargetPlatform == TargetPlatform.linux);
+  bool get _shouldUseMobilePreview {
+    return kIsWeb ||
+        defaultTargetPlatform == TargetPlatform.windows ||
+        defaultTargetPlatform == TargetPlatform.macOS ||
+        defaultTargetPlatform == TargetPlatform.linux;
   }
 
   @override
@@ -33,7 +33,7 @@ class MyApp extends StatelessWidget {
       ),
       home: const LandingPage(),
       builder: (context, child) {
-        if (!_isDesktop) {
+        if (!_shouldUseMobilePreview) {
           return child ?? const SizedBox();
         }
 
@@ -56,10 +56,15 @@ class _MobilePreview extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final double frameHeight =
-        (constraints.maxHeight - 36).clamp(640.0, 820.0).toDouble();
+        final double availableHeight = constraints.maxHeight;
+
+        final double frameHeight = (availableHeight - 36)
+            .clamp(640.0, 820.0)
+            .toDouble();
 
         return Container(
+          width: double.infinity,
+          height: double.infinity,
           decoration: const BoxDecoration(
             gradient: LinearGradient(
               colors: [
